@@ -63,5 +63,106 @@ class DatabaseSeeder extends Seeder
         );
 
         // TODO 8: Tambahkan minimal 2 mata kuliah lagi dengan semester berbeda, 1 mahasiswa tambahan, 2 tugas, dan contoh data submission
+        $mahasiswa2 = User::updateOrCreate(
+            ['email' => 'siti@celoe.test'],
+            [
+                'name' => 'Siti Nurhaliza',
+                'password' => Hash::make('mahasiswa123'),
+                'role' => 'mahasiswa',
+                'nomor_induk' => '1301210002',
+            ]
+        );
+
+        $course2 = MataKuliah::updateOrCreate(
+            ['kode_mk' => 'IF204'],
+            [
+                'nama_mk' => 'Basis Data Relasional',
+                'deskripsi' => 'Mata kuliah perancangan basis data relasional, normalisasi, ERD, dan optimasi query SQL.',
+                'sks' => 3,
+                'semester' => 'Genap 2025/2026',
+                'dosen_id' => $dosen->id,
+            ]
+        );
+
+        $course3 = MataKuliah::updateOrCreate(
+            ['kode_mk' => 'IF402'],
+            [
+                'nama_mk' => 'Arsitektur Layanan Awan',
+                'deskripsi' => 'Mata kuliah perancangan sistem terdistribusi, kontainerisasi, dan layanan cloud modern.',
+                'sks' => 3,
+                'semester' => 'Ganjil 2025/2026',
+                'dosen_id' => $dosen->id,
+            ]
+        );
+
+        $course1->students()->syncWithoutDetaching([
+            $mahasiswa2->id => ['status' => 'approved'],
+        ]);
+
+        $course2->students()->syncWithoutDetaching([
+            $mahasiswa1->id => ['status' => 'approved'],
+        ]);
+
+        $course3->students()->syncWithoutDetaching([
+            $mahasiswa2->id => ['status' => 'approved'],
+        ]);
+
+        $assignment1 = Assignment::updateOrCreate(
+            [
+                'course_id' => $course1->id,
+                'judul' => 'Tugas 1: Implementasi Middleware & Eloquent ORM',
+            ],
+            [
+                'deskripsi' => 'Jelaskan cara kerja Route Middleware untuk proteksi peran pengguna serta implementasi relasi Eloquent pada studi kasus CeLOE LMS.',
+                'deadline' => now()->addDays(7),
+            ]
+        );
+
+        $assignment2 = Assignment::updateOrCreate(
+            [
+                'course_id' => $course2->id,
+                'judul' => 'Tugas 1: Normalisasi & Query Relasional',
+            ],
+            [
+                'deskripsi' => 'Analisis skema tabel relasional dan jelaskan optimasi query pada basis data.',
+                'deadline' => now()->addDays(10),
+            ]
+        );
+
+        Submission::updateOrCreate(
+            [
+                'assignment_id' => $assignment1->id,
+                'user_id' => $mahasiswa1->id,
+            ],
+            [
+                'jawaban' => 'Middleware menyaring request sebelum masuk ke controller untuk memvalidasi autentikasi dan peran pengguna (dosen atau mahasiswa).',
+                'nilai' => 80,
+                'catatan_dosen' => 'Penjelasan sangat terstruktur dan tepat sasaran. Pertahankan!',
+            ]
+        );
+
+        Submission::updateOrCreate(
+            [
+                'assignment_id' => $assignment1->id,
+                'user_id' => $mahasiswa2->id,
+            ],
+            [
+                'jawaban' => 'Eloquent ORM memetakan tabel database ke model PHP sehingga relasi antar model dan query dapat dikelola lebih terstruktur.',
+                'nilai' => 90,
+                'catatan_dosen' => 'Penjelasan sangat jelas dan lengkap.',
+            ]
+        );
+
+        Submission::updateOrCreate(
+            [
+                'assignment_id' => $assignment2->id,
+                'user_id' => $mahasiswa1->id,
+            ],
+            [
+                'jawaban' => 'Normalisasi hingga 3NF membantu mengurangi redundansi data dan menjaga konsistensi antar tabel.',
+                'nilai' => null,
+                'catatan_dosen' => null,
+            ]
+        );
     }
-}
+}   
