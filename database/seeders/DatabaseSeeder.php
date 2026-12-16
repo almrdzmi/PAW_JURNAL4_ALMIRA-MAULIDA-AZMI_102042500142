@@ -138,6 +138,7 @@ class DatabaseSeeder extends Seeder
                 'jawaban' => 'Middleware menyaring request sebelum masuk ke controller untuk memvalidasi autentikasi dan peran pengguna (dosen atau mahasiswa).',
                 'nilai' => 80,
                 'catatan_dosen' => 'Penjelasan sangat terstruktur dan tepat sasaran. Pertahankan!',
+                'submitted_at' => now(),
             ]
         );
 
@@ -150,6 +151,7 @@ class DatabaseSeeder extends Seeder
                 'jawaban' => 'Eloquent ORM memetakan tabel database ke model PHP sehingga relasi antar model dan query dapat dikelola lebih terstruktur.',
                 'nilai' => 90,
                 'catatan_dosen' => 'Penjelasan sangat jelas dan lengkap.',
+                'submitted_at' => now(),
             ]
         );
 
@@ -162,7 +164,8 @@ class DatabaseSeeder extends Seeder
                 'jawaban' => 'Normalisasi hingga 3NF membantu mengurangi redundansi data dan menjaga konsistensi antar tabel.',
                 'nilai' => null,
                 'catatan_dosen' => null,
+                'submitted_at' => now(),
             ]
         );
     }
-}   
+}
